@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+  
+  /* AI Theme Colors */
+  --ai-primary: hsl(222, 84%, 5%);
+  --ai-secondary: hsl(217, 33%, 17%);
+  --ai-dark: hsl(223, 84%, 3%);
+  --ai-light: hsl(210, 40%, 98%);
+  --ai-gray: hsl(215, 20%, 65%);
+  --ai-accent-blue: hsl(213, 94%, 68%);
+  --ai-accent-purple: hsl(262, 83%, 58%);
+  --ai-accent-green: hsl(158, 64%, 52%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    background-color: var(--ai-dark);
+    color: var(--ai-light);
+  }
+}
+
+@layer components {
+  .ai-gradient-text {
+    @apply bg-gradient-to-r from-[var(--ai-accent-blue)] via-[var(--ai-accent-purple)] to-[var(--ai-accent-green)] bg-clip-text text-transparent;
+  }
+  
+  .ai-gradient-bg {
+    @apply bg-gradient-to-r from-[var(--ai-accent-blue)] to-[var(--ai-accent-purple)];
+  }
+  
+  .ai-card {
+    background-color: hsla(217, 33%, 17%, 0.5);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsla(213, 94%, 68%, 0.2);
+  }
+  
+  .ai-card:hover {
+    background-color: hsla(217, 33%, 17%, 0.7);
+    border-color: hsla(213, 94%, 68%, 0.4);
+  }
+  
+  .ai-button-primary {
+    @apply bg-gradient-to-r from-[var(--ai-accent-blue)] to-[var(--ai-accent-purple)] text-white font-medium;
+    @apply hover:shadow-lg transition-all duration-300;
+    box-shadow: 0 4px 20px hsla(213, 94%, 68%, 0.25);
+  }
+  
+  .ai-button-secondary {
+    @apply border text-[var(--ai-accent-blue)] font-medium;
+    @apply hover:bg-[var(--ai-accent-blue)] hover:text-white transition-all duration-300;
+    border-color: var(--ai-accent-blue);
+  }
+  
+  .ai-input {
+    @apply bg-[var(--ai-dark)] border-[var(--ai-secondary)] text-[var(--ai-light)];
+    @apply focus:outline-none focus:border-[var(--ai-accent-blue)] transition-colors;
+  }
+  
+  .ai-floating-elements::before {
+    content: '';
+    position: absolute;
+    top: 5rem;
+    left: 2.5rem;
+    width: 18rem;
+    height: 18rem;
+    background: radial-gradient(circle, hsla(213, 94%, 68%, 0.2) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    filter: blur(3rem);
+  }
+  
+  .ai-floating-elements::after {
+    content: '';
+    position: absolute;
+    bottom: 5rem;
+    right: 2.5rem;
+    width: 24rem;
+    height: 24rem;
+    background: radial-gradient(circle, hsla(262, 83%, 58%, 0.2) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    animation-delay: 1s;
+    filter: blur(3rem);
+  }
+}
+
+@layer utilities {
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .animate-bounce-subtle {
+    animation: bounce 2s infinite;
+  }
+  
+  .animate-gradient {
+    animation: gradient 8s ease infinite;
+    background-size: 200% 200%;
+  }
+  
+  @keyframes gradient {
+    0%, 100% {
+      background-position: left center;
+    }
+    50% {
+      background-position: right center;
+    }
+  }
+  
+  .glass-effect {
+    background: rgba(30, 41, 59, 0.5);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+  }
+  
+  .glass-effect:hover {
+    background: rgba(30, 41, 59, 0.7);
+    border-color: rgba(59, 130, 246, 0.4);
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ai-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ai-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ai-accent-blue);
+}
+
+/* Loading states */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Transitions */
+.transition-all {
+  transition: all 0.3s ease;
+}
+
+/* Focus states */
+.focus-ring:focus {
+  outline: 2px solid var(--ai-accent-blue);
+  outline-offset: 2px;
+}
